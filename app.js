@@ -308,6 +308,6 @@ searchInputForm.addEventListener("submit", (e) => {
     setTimeout(() => {
         loader.classList.toggle("hide")
         studentRecord.classList.toggle("hide")
-    }, 500);
+    }, 1000);
 
 });
