@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Bebas+Neue&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #353535;
+}
+
+.root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.title {
+    height: 50px;
+    border-radius: 12px;
+    padding: 5px;
+    text-align: center;
+    font-family: "Montserrat", sans-serif;
+    color: white;
+    font-size: clamp(16px, 2.5vw, 24px);
+    text-transform: capitalize;
+}
+
+.title>h2 {
+    text-decoration: underline white 1px;
+    text-underline-offset: 2px;
+    text-transform: capitalize;
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* Loader Styling */
+/* From Uiverse.io by andrew-manzyk */
+.loader {
+    --main-color: #4387f4;
+    transform: scale(2);
+    /* You can change the size */
+    z-index: 999;
+}
+
+.loader svg {
+    width: 100px;
+    height: 100px;
+}
+
+.loader svg path:first-child {
+    will-change: d;
+    fill: var(--main-color);
+    animation: morph 2s ease-in-out infinite;
+}
+
+.loader svg path:not(:first-child) {
+    fill: none;
+    stroke: var(--main-color);
+    stroke-width: 0;
+}
+
+.loader svg path:nth-child(2) {
+    animation: wave 2s linear infinite;
+    animation-delay: 1.7s;
+}
+
+.loader svg path:nth-child(3) {
+    animation: wave 2s linear infinite;
+    animation-delay: 0.3s;
+}
+
+.loader svg path:nth-child(4) {
+    animation: wave 2s linear infinite;
+    animation-delay: 1s;
+}
+
+@keyframes wave {
+    0% {
+        stroke-width: 0;
+        transform: scale(1) translateX(0px) translateY(0px);
+        opacity: 0;
+    }
+
+    10% {
+        stroke-width: 5;
+        transform: scale(1.05) translateX(-2.25px) translateY(-2.25px);
+        opacity: 0.3;
+    }
+
+    30% {
+        stroke-width: 10;
+        transform: scale(1.1) translateX(-4.5px) translateY(-4.5px);
+        opacity: 0;
+    }
+
+    100% {
+        stroke-width: 0;
+        transform: scale(1) translateX(0px) translateY(0px);
+        opacity: 0;
+    }
+}
+
+@keyframes morph {
+    0% {
+        d: path("M10,20 C10,17.24 11.12,14.74 12.93,12.93 L12.93,12.93 C14.74,11.12 17.24,10 20,10 L80,10 C82.76,10 85.26,11.12 87.07,12.93 L87.07,12.93 C88.88,14.74 90,17.24 90,20 L90,80 C90,82.76 88.88,85.26 87.07,87.07 L87.07,87.07 C85.26,88.88 82.76,90 80,90 L20,90 C17.24,90 14.74,88.88 12.93,87.07 L12.93,87.07 C11.12,85.26 10,82.76 10,80Z M68,50 C68,45.02 65.98,40.52 62.72,37.27 L62.72,37.27 C59.47,34.01 54.97,32 50,32 L50,32 C45.02,32 40.52,34.01 37.27,37.27 L37.27,37.27 C34.01,40.52 32,45.02 32,50 L32,50 C32,54.97 34.01,59.47 37.27,62.72 L37.27,62.72 C40.52,65.98 45.02,68 50,68 L50,68 C54.97,68 59.47,65.98 62.72,62.72 L62.72,62.72 C65.98,59.47 68,54.97 68,50Z"
+            );
+    }
+
+    10% {
+        d: path("M10,20 C10,17.24 11.12,14.74 12.93,12.93 L12.93,12.93 C14.74,11.12 17.24,10 20,10 L80,10 C82.76,10 85.26,11.12 87.07,12.93 L87.07,12.93 C88.88,14.74 90,17.24 90,20 L90,80 C90,82.76 88.88,85.26 87.07,87.07 L87.07,87.07 C85.26,88.88 82.76,90 80,90 L20,90 C17.24,90 14.74,88.88 12.93,87.07 L12.93,87.07 C11.12,85.26 10,82.76 10,80Z M68,50 C68,45.02 65.98,40.52 62.72,37.27 L62.72,37.27 C59.47,34.01 54.97,32 50,32 L50,32 C45.02,32 40.52,34.01 37.27,37.27 L37.27,37.27 C34.01,40.52 32,45.02 32,50 L32,50 C32,54.97 34.01,59.47 37.27,62.72 L37.27,62.72 C40.52,65.98 45.02,68 50,68 L50,68 C54.97,68 59.47,65.98 62.72,62.72 L62.72,62.72 C65.98,59.47 68,54.97 68,50Z"
+            );
+    }
+
+    33% {
+        d: path("M10,37.57 C10,34.92 11.05,32.37 12.92,30.5 L30.5,12.92 C32.37,11.05 34.92,10 37.57,10 L62.42,10 C65.07,10 67.62,11.05 69.49,12.92 L87.07,30.5 C88.94,32.37 90,34.92 90,37.57 L90,62.42 C90,65.07 88.94,67.62 87.07,69.49 L69.49,87.07 C67.62,88.94 65.07,90 62.42,90 L37.57,90 C34.92,90 32.37,88.94 30.5,87.07 L12.92,69.49 C11.05,67.62 10,65.07 10,62.42Z M68,50 C68,49.12 67.66,48.24 66.99,47.57 L52.42,33 C51.75,32.33 50.87,32 50,32 L50,32 C49.12,32 48.24,32.33 47.57,33 L33,47.57 C32.33,48.24 32,49.12 32,50 L32,50 C32,50.87 32.33,51.75 33,52.42 L47.57,66.99 C48.24,67.66 49.12,68 50,68 L50,68 C50.87,68 51.75,67.66 52.42,66.99 L66.99,52.42 C67.66,51.75 68,50.87 68,50Z"
+            );
+    }
+
+    43% {
+        d: path("M10,37.57 C10,34.92 11.05,32.37 12.92,30.5 L30.5,12.92 C32.37,11.05 34.92,10 37.57,10 L62.42,10 C65.07,10 67.62,11.05 69.49,12.92 L87.07,30.5 C88.94,32.37 90,34.92 90,37.57 L90,62.42 C90,65.07 88.94,67.62 87.07,69.49 L69.49,87.07 C67.62,88.94 65.07,90 62.42,90 L37.57,90 C34.92,90 32.37,88.94 30.5,87.07 L12.92,69.49 C11.05,67.62 10,65.07 10,62.42Z M68,50 C68,49.12 67.66,48.24 66.99,47.57 L52.42,33 C51.75,32.33 50.87,32 50,32 L50,32 C49.12,32 48.24,32.33 47.57,33 L33,47.57 C32.33,48.24 32,49.12 32,50 L32,50 C32,50.87 32.33,51.75 33,52.42 L47.57,66.99 C48.24,67.66 49.12,68 50,68 L50,68 C50.87,68 51.75,67.66 52.42,66.99 L66.99,52.42 C67.66,51.75 68,50.87 68,50Z"
+            );
+    }
+
+    66% {
+        d: path("M10,50 C10,38.95 14.48,28.95 21.72,21.72 L21.72,21.72 C28.95,14.48 38.95,10 50,10 L50,10 C61.05,10 71.05,14.48 78.28,21.72 L78.28,21.72 C85.52,28.95 90,38.95 90,50 L90,50 C90,61.05 85.52,71.05 78.28,78.28 L78.28,78.28 C71.05,85.52 61.05,90 50,90 L50,90 C38.95,90 28.95,85.52 21.72,78.28 L21.72,78.28 C14.48,71.05 10,61.05 10,50Z M63.72,39.7 C63.72,38.75 63.34,37.9 62.71,37.28 L62.71,37.28 C62.09,36.65 61.24,36.27 60.29,36.27 L39.7,36.27 C38.75,36.27 37.9,36.65 37.28,37.28 L37.28,37.28 C36.65,37.9 36.27,38.75 36.27,39.7 L36.27,60.29 C36.27,61.24 36.65,62.09 37.28,62.71 L37.28,62.71 C37.9,63.34 38.75,63.72 39.7,63.72 L60.29,63.72 C61.24,63.72 62.09,63.34 62.71,62.71 L62.71,62.71 C63.34,62.09 63.72,61.24 63.72,60.29Z"
+            );
+    }
+
+    76% {
+        d: path("M10,50 C10,38.95 14.48,28.95 21.72,21.72 L21.72,21.72 C28.95,14.48 38.95,10 50,10 L50,10 C61.05,10 71.05,14.48 78.28,21.72 L78.28,21.72 C85.52,28.95 90,38.95 90,50 L90,50 C90,61.05 85.52,71.05 78.28,78.28 L78.28,78.28 C71.05,85.52 61.05,90 50,90 L50,90 C38.95,90 28.95,85.52 21.72,78.28 L21.72,78.28 C14.48,71.05 10,61.05 10,50Z M63.72,39.7 C63.72,38.75 63.34,37.9 62.71,37.28 L62.71,37.28 C62.09,36.65 61.24,36.27 60.29,36.27 L39.7,36.27 C38.75,36.27 37.9,36.65 37.28,37.28 L37.28,37.28 C36.65,37.9 36.27,38.75 36.27,39.7 L36.27,60.29 C36.27,61.24 36.65,62.09 37.28,62.71 L37.28,62.71 C37.9,63.34 38.75,63.72 39.7,63.72 L60.29,63.72 C61.24,63.72 62.09,63.34 62.71,62.71 L62.71,62.71 C63.34,62.09 63.72,61.24 63.72,60.29Z"
+            );
+    }
+
+    100% {
+        d: path("M10,20 C10,17.24 11.12,14.74 12.93,12.93 L12.93,12.93 C14.74,11.12 17.24,10 20,10 L80,10 C82.76,10 85.26,11.12 87.07,12.93 L87.07,12.93 C88.88,14.74 90,17.24 90,20 L90,80 C90,82.76 88.88,85.26 87.07,87.07 L87.07,87.07 C85.26,88.88 82.76,90 80,90 L20,90 C17.24,90 14.74,88.88 12.93,87.07 L12.93,87.07 C11.12,85.26 10,82.76 10,80Z M68,50 C68,45.02 65.98,40.52 62.72,37.27 L62.72,37.27 C59.47,34.01 54.97,32 50,32 L50,32 C45.02,32 40.52,34.01 37.27,37.27 L37.27,37.27 C34.01,40.52 32,45.02 32,50 L32,50 C32,54.97 34.01,59.47 37.27,62.72 L37.27,62.72 C40.52,65.98 45.02,68 50,68 L50,68 C54.97,68 59.47,65.98 62.72,62.72 L62.72,62.72 C65.98,59.47 68,54.97 68,50Z"
+            );
+    }
+}
+
+
+
+/* Container main menu (Search bar for student result which shows on start of the website) */
+.main-menu {
+    width: 60%;
+    min-width: 300px;
+    max-width: 500px;
+    /* margin-bottom: 200px; */
+    /* padding: 1rem; */
+}
+
+.main-menu>.select-options {
+    width: 100%;
+    border: 1px dotted white;
+    border-radius: 8px;
+    padding: 28px 32px;
+    text-align: center;
+    background-color: #464545;
+}
+
+.main-menu>.select-options>form {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem;
+}
+
+.main-menu>.select-options>form>p {
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: #EAEAEA;
+}
+
+.main-menu>.select-options>form>select {
+    border-radius: 4px;
+    border: 1px solid grey;
+    padding: 0.5rem;
+    background-color: inherit;
+    color: #E0E0E0;
+    font-size: 17px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    height: 45px;
+    padding-right: 10px;
+}
+
+.main-menu>.select-options>form>select>option {
+    background-color: #353535;
+    color: white;
+}
+
+.main-menu>.select-options>form>select>option:hover {
+    background-color: inherit;
+}
+
+.main-menu>.select-options>form>button {
+    padding: 8px;
+    border-radius: 8px;
+    color: white;
+    background-color: #3FA9F5;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+    margin-bottom: 20px;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    outline: none;
+}
+
+.main-menu>.select-options>form>button:hover {
+    background-color: #3994d5;
+    /* cursor: pointer; */
+}
+
+.main-menu>.select-options>form>p {
+    font-size: 20px;
+    color: white;
+}
+
+
+
+/* Container Student record styling */
+
+.student-record {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Student record header styling */
+
+.student-record>.header {
+    margin-top: 1rem;
+    width: 80%;
+    border: 1px solid white;
+    font-size: clamp(19px, 2.5vw, 24px);
+    display: flex;
+    justify-content: space-around;
+    color: white;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+/* Semester record styling */
+
+.student-record>.semesters-record {
+    max-width: 80%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.student-record>.semesters-record>.semester {
+    border: 1px solid white;
+    padding: 10px;
+    min-width: 270px;
+    border-radius: 12px;
+    color: white;
+    padding: 15px;
+}
+
+.student-record>.semesters-record>.semester>.semester-no {
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid grey;
+    padding-bottom: 9px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.student-record>.semesters-record>.semester>.subject-marks>table {
+    width: 100%;
+}
+
+.student-record>.semesters-record>.semester>.subject-marks>table tr {
+    display: flex;
+    justify-content: space-between;
+}
+
+.student-record>.semesters-record>.semester>.subject-marks>table tr :is(td, th) {
+    padding: 3px;
+}
+
+.student-record>.semesters-record>.semester>.calculation>table {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.student-record>.semesters-record>.semester>.calculation>table tr :is(td, th) {
+    padding: 5px;
+    text-align: start;
+    border: 1px solid white;
+}
+
+/* Final Result Styling */
+.student-record>.final-result {
+    min-width: 270px;
+    width: 25%;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid white;
+    padding-bottom: 10px;
+}
+
+.student-record>.final-result>.header {
+    padding-top: 10px;
+    font-size: 21px;
+    color: white;
+    font-weight: bold;
+    width: 100%;
+    text-align: center;
+}
+
+.student-record>.final-result>table {
+    border-spacing: 5px;
+}
+
+.student-record>.final-result>table tr :is(td, th) {
+    padding: 3px;
+    color: white;
+    text-align: start;
+    padding-left: 30px;
+    font-size: 17px;
+}
+
+.hide {
+    display: none;
+}
