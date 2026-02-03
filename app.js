@@ -1,5 +1,5 @@
 let searchInputForm = document.getElementById("search-input-form");
-let selectg = Array.from(document.getElementById("form-select").getElementsByTagName("option"));
+let select = Array.from(document.getElementById("form-select").getElementsByTagName("option"));
 let loader = document.querySelector(".loader");
 let mainMenu = document.querySelector(".main-menu");
 let studentRecord = document.querySelector(".student-record");
